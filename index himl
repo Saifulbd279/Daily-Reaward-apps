@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Reward</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#0f172a;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.card{
+max-width:350px;
+margin:auto;
+background:#1e293b;
+padding:20px;
+border-radius:15px;
+}
+
+.coin{
+font-size:22px;
+color:gold;
+}
+
+button{
+margin-top:20px;
+padding:15px 25px;
+font-size:18px;
+background:#22c55e;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+button:hover{
+background:#16a34a;
+}
+
+#message{
+margin-top:20px;
+font-size:18px;
+color:#facc15;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<h1>🎁 Daily Reward</h1>
+
+<p class="coin">🪙 Coins: <span id="coins">0</span></p>
+
+<p>Claim your reward once every day.</p>
+
+<button onclick="claimReward()">Claim Reward</button>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+let coins = localStorage.getItem("coins") || 0;
+document.getElementById("coins").innerText = coins;
+
+function claimReward(){
+
+let today = new Date().toDateString();
+let lastClaim = localStorage.getItem("lastClaim");
+
+if(lastClaim===today){
+
+document.getElementById("message").innerHTML="❌ You already claimed today's reward.";
+
+}else{
+
+coins = Number(coins)+50;
+
+localStorage.setItem("coins",coins);
+
+localStorage.setItem("lastClaim",today);
+
+document.getElementById("coins").innerText=coins;
+
+document.getElementById("message").innerHTML="🎉 You received 50 Coins!";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
